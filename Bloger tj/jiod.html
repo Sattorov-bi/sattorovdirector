@@ -1,0 +1,710 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Future Dev — разработка сайтов и программного обеспечения</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Sora:wght@600;700;800&family=Inter:wght@400;500;600&family=JetBrains+Mono:wght@400;500;600&display=swap" rel="stylesheet">
+<style>
+  :root{
+    --bg-void: #0A0B0F;
+    --bg-panel: #14161C;
+    --bg-panel-2: #1B1E26;
+    --line: #262932;
+    --ink-1: #ECEDF1;
+    --ink-2: #8B90A0;
+    --ink-3: #565B68;
+    --amber: #FFB454;
+    --amber-dim: rgba(255,180,84,0.14);
+    --violet: #7C87FF;
+    --green: #4ADE80;
+    --font-display: 'Sora', sans-serif;
+    --font-mono: 'JetBrains Mono', monospace;
+    --font-body: 'Inter', sans-serif;
+    --container: 1120px;
+  }
+ 
+  *{ margin:0; padding:0; box-sizing:border-box; }
+  html{ scroll-behavior:smooth; }
+ 
+  body{
+    background:var(--bg-void);
+    color:var(--ink-1);
+    font-family:var(--font-body);
+    line-height:1.6;
+    -webkit-font-smoothing:antialiased;
+    overflow-x:hidden;
+  }
+ 
+  a{ color:inherit; text-decoration:none; }
+  ul{ list-style:none; }
+  img{ max-width:100%; display:block; }
+ 
+  :focus-visible{
+    outline:2px solid var(--amber);
+    outline-offset:3px;
+    border-radius:4px;
+  }
+ 
+  .wrap{
+    max-width:var(--container);
+    margin:0 auto;
+    padding:0 32px;
+  }
+ 
+  .eyebrow{
+    font-family:var(--font-mono);
+    font-size:13px;
+    color:var(--amber);
+    letter-spacing:0.02em;
+    display:flex;
+    align-items:center;
+    gap:10px;
+    margin-bottom:18px;
+  }
+  .eyebrow::before{
+    content:'';
+    width:6px; height:6px;
+    background:var(--amber);
+    border-radius:50%;
+    box-shadow:0 0 8px var(--amber);
+  }
+ 
+  h1,h2,h3{
+    font-family:var(--font-display);
+    color:var(--ink-1);
+    letter-spacing:-0.01em;
+  }
+ 
+  /* ===== HEADER ===== */
+  header{
+    position:fixed;
+    top:0; left:0; right:0;
+    z-index:100;
+    background:rgba(10,11,15,0.78);
+    backdrop-filter:blur(14px);
+    border-bottom:1px solid var(--line);
+  }
+  .nav{
+    max-width:var(--container);
+    margin:0 auto;
+    padding:0 32px;
+    height:72px;
+    display:flex;
+    align-items:center;
+    justify-content:space-between;
+  }
+  .logo{
+    font-family:var(--font-mono);
+    font-size:17px;
+    font-weight:600;
+    color:var(--ink-1);
+  }
+  .logo span{ color:var(--amber); }
+  .nav-links{
+    display:flex;
+    gap:36px;
+    font-size:14px;
+    color:var(--ink-2);
+  }
+  .nav-links a{ transition:color .2s; }
+  .nav-links a:hover{ color:var(--ink-1); }
+ 
+  .btn{
+    font-family:var(--font-body);
+    font-size:14px;
+    font-weight:600;
+    padding:11px 22px;
+    border-radius:8px;
+    cursor:pointer;
+    border:1px solid transparent;
+    transition:transform .15s ease, background .2s, border-color .2s;
+    display:inline-flex;
+    align-items:center;
+    gap:8px;
+  }
+  .btn:active{ transform:translateY(1px); }
+  .btn-primary{
+    background:var(--amber);
+    color:#1A1200;
+  }
+  .btn-primary:hover{ background:#ffc578; }
+  .btn-ghost{
+    background:transparent;
+    border-color:var(--line);
+    color:var(--ink-1);
+  }
+  .btn-ghost:hover{ border-color:var(--ink-2); }
+ 
+  .nav-cta{ display:flex; align-items:center; gap:18px; }
+ 
+  .burger{
+    display:none;
+    width:30px; height:22px;
+    position:relative;
+    cursor:pointer;
+    background:none; border:none;
+  }
+  .burger span{
+    position:absolute; left:0; right:0; height:2px;
+    background:var(--ink-1);
+    transition:.25s;
+  }
+  .burger span:nth-child(1){ top:0; }
+  .burger span:nth-child(2){ top:10px; }
+  .burger span:nth-child(3){ top:20px; }
+  .burger.open span:nth-child(1){ top:10px; transform:rotate(45deg); }
+  .burger.open span:nth-child(2){ opacity:0; }
+  .burger.open span:nth-child(3){ top:10px; transform:rotate(-45deg); }
+ 
+  /* ===== HERO ===== */
+  .hero{
+    padding:168px 0 90px;
+    position:relative;
+  }
+  .hero-grid{
+    display:grid;
+    grid-template-columns:1.05fr 0.95fr;
+    gap:56px;
+    align-items:center;
+  }
+  .hero h1{
+    font-size:44px;
+    font-weight:700;
+    line-height:1.18;
+    margin-bottom:22px;
+  }
+  .hero p.lead{
+    font-size:17px;
+    color:var(--ink-2);
+    max-width:480px;
+    margin-bottom:34px;
+  }
+  .hero-ctas{ display:flex; gap:14px; margin-bottom:46px; flex-wrap:wrap; }
+ 
+  .focus-strip{
+    display:flex;
+    gap:10px;
+    flex-wrap:wrap;
+  }
+  .chip{
+    font-family:var(--font-mono);
+    font-size:12.5px;
+    color:var(--ink-2);
+    border:1px solid var(--line);
+    padding:7px 13px;
+    border-radius:999px;
+    background:var(--bg-panel);
+  }
+ 
+  /* terminal */
+  .terminal{
+    background:#0D0E12;
+    border:1px solid var(--line);
+    border-radius:12px;
+    box-shadow:0 30px 80px -30px rgba(0,0,0,0.7), 0 0 0 1px rgba(255,180,84,0.04);
+    overflow:hidden;
+    position:relative;
+  }
+  .terminal-bar{
+    height:38px;
+    background:var(--bg-panel);
+    border-bottom:1px solid var(--line);
+    display:flex;
+    align-items:center;
+    gap:8px;
+    padding:0 14px;
+  }
+  .dot{ width:10px; height:10px; border-radius:50%; }
+  .dot.r{ background:#FF5F57; }
+  .dot.y{ background:#FEBC2E; }
+  .dot.g{ background:#28C840; }
+  .terminal-title{
+    font-family:var(--font-mono);
+    font-size:12px;
+    color:var(--ink-3);
+    margin-left:8px;
+  }
+  .terminal-body{
+    padding:24px 22px 28px;
+    font-family:var(--font-mono);
+    font-size:13.5px;
+    line-height:1.85;
+    min-height:300px;
+    color:#C9CDD6;
+    position:relative;
+  }
+  .terminal-body .prompt{ color:var(--green); }
+  .terminal-body .path{ color:var(--violet); }
+  .terminal-body .comment{ color:var(--ink-3); }
+  .terminal-body .str{ color:var(--amber); }
+  .terminal-body pre{
+    font-family:inherit;
+    white-space:pre-wrap;
+    word-break:break-word;
+  }
+  .cursor{
+    display:inline-block;
+    width:8px; height:15px;
+    background:var(--amber);
+    vertical-align:-2px;
+    animation:blink 1s step-end infinite;
+  }
+  @keyframes blink{ 50%{ opacity:0; } }
+ 
+  .scanlines{
+    position:absolute; inset:0;
+    background:repeating-linear-gradient(
+      to bottom,
+      rgba(255,255,255,0.025) 0px,
+      rgba(255,255,255,0.025) 1px,
+      transparent 1px,
+      transparent 3px
+    );
+    pointer-events:none;
+    mix-blend-mode:overlay;
+  }
+  .glow-vignette{
+    position:absolute; inset:0;
+    background:radial-gradient(ellipse at 50% 0%, rgba(255,180,84,0.06), transparent 60%);
+    pointer-events:none;
+  }
+ 
+  /* ===== SECTION GENERIC ===== */
+  section{ padding:96px 0; scroll-margin-top:90px; }
+  .section-head{ max-width:600px; margin-bottom:56px; }
+  .section-head h2{ font-size:32px; font-weight:700; margin-bottom:16px; }
+  .section-head p{ color:var(--ink-2); font-size:15.5px; }
+ 
+  /* ===== ABOUT ===== */
+  #about{ border-top:1px solid var(--line); }
+  .about-copy{
+    display:grid;
+    grid-template-columns:1fr 1fr;
+    gap:48px;
+    margin-bottom:64px;
+  }
+  .about-copy p{ color:var(--ink-2); font-size:15.5px; }
+  .about-copy p + p{ margin-top:16px; }
+ 
+  /* director feature */
+  .director-card{
+    display:flex;
+    gap:26px;
+    align-items:center;
+    background:var(--bg-panel);
+    border:1px solid var(--line);
+    border-radius:16px;
+    padding:30px;
+    margin-bottom:56px;
+  }
+  .avatar{
+    width:84px; height:84px;
+    min-width:84px;
+    border-radius:50%;
+    background:var(--bg-panel-2);
+    border:2px solid var(--amber);
+    display:flex;
+    align-items:center;
+    justify-content:center;
+    font-family:var(--font-display);
+    font-weight:700;
+    font-size:26px;
+    color:var(--amber);
+  }
+  .director-name{ font-family:var(--font-display); font-size:19px; font-weight:700; margin-bottom:4px; }
+  .director-role{ font-family:var(--font-mono); font-size:12.5px; color:var(--amber); margin-bottom:10px; }
+  .director-bio{ font-size:14.5px; color:var(--ink-2); max-width:520px; }
+ 
+  .team-label{
+    font-family:var(--font-mono);
+    font-size:13px;
+    color:var(--ink-3);
+    margin-bottom:18px;
+  }
+  .team-grid{
+    display:grid;
+    grid-template-columns:repeat(3,1fr);
+    gap:18px;
+  }
+  .team-slot{
+    border:1.5px dashed var(--line);
+    border-radius:14px;
+    padding:30px 20px;
+    text-align:center;
+    color:var(--ink-3);
+    transition:border-color .2s, color .2s;
+  }
+  .team-slot:hover{ border-color:var(--ink-3); color:var(--ink-2); }
+  .team-slot .plus{
+    width:38px; height:38px;
+    border-radius:50%;
+    border:1.5px dashed var(--line);
+    display:flex; align-items:center; justify-content:center;
+    margin:0 auto 14px;
+    font-size:18px;
+  }
+  .team-slot .slot-title{ font-size:14px; font-weight:500; color:var(--ink-2); margin-bottom:4px; }
+  .team-slot .slot-sub{ font-family:var(--font-mono); font-size:11.5px; }
+ 
+  /* ===== PROCESS ===== */
+  #process{ border-top:1px solid var(--line); }
+  .process-list{
+    display:grid;
+    grid-template-columns:repeat(5,1fr);
+    gap:0;
+    border-top:1px solid var(--line);
+  }
+  .process-step{
+    padding:28px 20px 0;
+    border-right:1px solid var(--line);
+  }
+  .process-step:last-child{ border-right:none; }
+  .process-num{
+    font-family:var(--font-mono);
+    font-size:13px;
+    color:var(--amber);
+    margin-bottom:14px;
+  }
+  .process-title{ font-family:var(--font-display); font-size:16px; font-weight:700; margin-bottom:8px; }
+  .process-desc{ font-size:13.5px; color:var(--ink-2); }
+ 
+  /* ===== FOOTER ===== */
+  footer{
+    border-top:1px solid var(--line);
+    padding:64px 0 36px;
+  }
+  .footer-top{
+    display:flex;
+    justify-content:space-between;
+    gap:40px;
+    flex-wrap:wrap;
+    margin-bottom:48px;
+  }
+  .footer-brand .logo{ margin-bottom:14px; }
+  .footer-brand p{ color:var(--ink-2); font-size:14px; max-width:320px; }
+  .footer-contact{ display:flex; gap:56px; flex-wrap:wrap; }
+  .footer-col h4{
+    font-family:var(--font-mono);
+    font-size:12px;
+    color:var(--ink-3);
+    margin-bottom:14px;
+    text-transform:uppercase;
+    letter-spacing:.04em;
+  }
+  .footer-col a, .footer-col p{ font-size:14.5px; color:var(--ink-1); margin-bottom:8px; display:block; }
+  .footer-col a:hover{ color:var(--amber); }
+  .footer-bottom{
+    border-top:1px solid var(--line);
+    padding-top:24px;
+    display:flex;
+    justify-content:space-between;
+    color:var(--ink-3);
+    font-size:13px;
+    flex-wrap:wrap;
+    gap:10px;
+  }
+ 
+  /* ===== RESPONSIVE ===== */
+  @media (max-width: 920px){
+    .hero-grid{ grid-template-columns:1fr; }
+    .about-copy{ grid-template-columns:1fr; }
+    .process-list{ grid-template-columns:repeat(2,1fr); }
+    .process-step{ border-right:none; border-bottom:1px solid var(--line); padding-bottom:24px; }
+    .team-grid{ grid-template-columns:repeat(2,1fr); }
+  }
+  @media (max-width: 760px){
+    .nav-links{ display:none; }
+    .burger{ display:block; }
+    .nav-cta .btn-ghost{ display:none; }
+    .hero{ padding-top:130px; }
+    .hero h1{ font-size:32px; }
+    .process-list{ grid-template-columns:1fr; }
+    .director-card{ flex-direction:column; text-align:center; }
+    .director-bio{ max-width:100%; }
+  }
+  @media (max-width: 560px){
+    .wrap, .nav{ padding:0 20px; }
+    .team-grid{ grid-template-columns:1fr; }
+    .footer-bottom{ flex-direction:column; }
+  }
+ 
+  @media (prefers-reduced-motion: reduce){
+    *{ animation-duration:0.001ms !important; animation-iteration-count:1 !important; }
+    html{ scroll-behavior:auto; }
+  }
+ 
+  /* mobile dropdown menu */
+  .mobile-menu{
+    display:none;
+    position:fixed;
+    top:72px; left:0; right:0;
+    background:var(--bg-panel);
+    border-bottom:1px solid var(--line);
+    padding:18px 20px 26px;
+    z-index:99;
+  }
+  .mobile-menu.open{ display:block; }
+  .mobile-menu a{
+    display:block;
+    padding:12px 0;
+    color:var(--ink-2);
+    font-size:15px;
+    border-bottom:1px solid var(--line);
+  }
+  .mobile-menu .btn{ margin-top:16px; width:100%; justify-content:center; }
+</style>
+</head>
+<body>
+ 
+<header>
+  <nav class="nav">
+    <a href="#top" class="logo">future_dev<span>()</span></a>
+    <ul class="nav-links">
+      <li><a href="#top">Главная</a></li>
+      <li><a href="#about">О нас</a></li>
+      <li><a href="#process">Как мы работаем</a></li>
+      <li><a href="#contact">Контакты</a></li>
+    </ul>
+    <div class="nav-cta">
+      <a href="#contact" class="btn btn-ghost">Контакты</a>
+      <a href="#contact" class="btn btn-primary">Связаться</a>
+    </div>
+    <button class="burger" id="burger" aria-label="Открыть меню">
+      <span></span><span></span><span></span>
+    </button>
+  </nav>
+  <div class="mobile-menu" id="mobileMenu">
+    <a href="#top">Главная</a>
+    <a href="#about">О нас</a>
+    <a href="#process">Как мы работаем</a>
+    <a href="#contact">Контакты</a>
+    <a href="#contact" class="btn btn-primary">Связаться</a>
+  </div>
+</header>
+ 
+<main id="top">
+ 
+  <section class="hero">
+    <div class="wrap hero-grid">
+      <div>
+        <div class="eyebrow">// разработка ПО и веб-сайтов · Душанбе</div>
+        <h1>Пишем код, который выдерживает нагрузку и время</h1>
+        <p class="lead">Future Dev — команда разработчиков, которая с 2021 года создаёт веб-сайты и программное обеспечение для бизнеса. Один и тот же человек ведёт проект от технического задания до запуска и поддержки — поэтому ничего не теряется на стыке передачи задач.</p>
+        <div class="hero-ctas">
+          <a href="#contact" class="btn btn-primary">Обсудить проект</a>
+          <a href="#process" class="btn btn-ghost">Как мы работаем</a>
+        </div>
+        <div class="focus-strip">
+          <span class="chip">Веб-разработка</span>
+          <span class="chip">Разработка ПО</span>
+          <span class="chip">Поддержка и сопровождение</span>
+        </div>
+      </div>
+ 
+      <div class="terminal">
+        <div class="terminal-bar">
+          <span class="dot r"></span><span class="dot y"></span><span class="dot g"></span>
+          <span class="terminal-title">future_dev — zsh</span>
+        </div>
+        <div class="terminal-body" id="termBody"></div>
+        <div class="scanlines"></div>
+        <div class="glow-vignette"></div>
+      </div>
+    </div>
+  </section>
+ 
+  <section id="about">
+    <div class="wrap">
+      <div class="section-head">
+        <div class="eyebrow">// о нас</div>
+        <h2>Команда, которая доводит дело до релиза</h2>
+      </div>
+ 
+      <div class="about-copy">
+        <p>Future Dev работает на рынке разработки больше пяти лет. Мы создаём веб-сайты, веб-сервисы и программное обеспечение для бизнеса — от первого прототипа до релиза.</p>
+        <p>Нам важно не просто «сдать проект», а оставить после себя код и интерфейс, с которыми удобно работать дальше: расширять, чинить, передавать новому подрядчику без боли.</p>
+      </div>
+ 
+      <div class="director-card">
+        <div class="avatar">ЮС</div>
+        <div>
+          <div class="director-name">Юсуф Сатторов</div>
+          <div class="director-role">главный директор, Командой Future Dev</div>
+          <div class="director-bio">Отвечает за архитектуру проектов и качество на каждом этапе — от технического задания до сдачи готового продукта.</div>
+        </div>
+      </div>
+ 
+      <div class="team-label">Команда</div>
+      <div class="team-grid">
+        <div class="team-slot">
+          <div class="plus">+</div>
+          <div class="slot-title">Добавьте участника</div>
+          <div class="slot-sub">имя, роль, фото</div>
+        </div>
+        <div class="team-slot">
+          <div class="plus">+</div>
+          <div class="slot-title">Добавьте участника</div>
+          <div class="slot-sub">имя, роль, фото</div>
+        </div>
+        <div class="team-slot">
+          <div class="plus">+</div>
+          <div class="slot-title">Добавьте участника</div>
+          <div class="slot-sub">имя, роль, фото</div>
+        </div>
+      </div>
+    </div>
+  </section>
+ 
+  <section id="process">
+    <div class="wrap">
+      <div class="section-head">
+        <div class="eyebrow">// как мы работаем</div>
+        <h2>Пять шагов от идеи до поддержки</h2>
+        <p>Каждый проект проходит одну и ту же последовательность — это снижает риск потерять что-то важное на полпути.</p>
+      </div>
+    </div>
+    <div class="wrap">
+      <div class="process-list">
+        <div class="process-step">
+          <div class="process-num">01</div>
+          <div class="process-title">Бриф</div>
+          <div class="process-desc">Разбираем задачу, цели и ограничения проекта.</div>
+        </div>
+        <div class="process-step">
+          <div class="process-num">02</div>
+          <div class="process-title">Прототип</div>
+          <div class="process-desc">Собираем структуру и интерфейс до начала кодирования.</div>
+        </div>
+        <div class="process-step">
+          <div class="process-num">03</div>
+          <div class="process-title">Разработка</div>
+          <div class="process-desc">Пишем и тестируем код по согласованной структуре.</div>
+        </div>
+        <div class="process-step">
+          <div class="process-num">04</div>
+          <div class="process-title">Запуск</div>
+          <div class="process-desc">Выводим продукт в продакшн и проверяем под нагрузкой.</div>
+        </div>
+        <div class="process-step">
+          <div class="process-num">05</div>
+          <div class="process-title">Поддержка</div>
+          <div class="process-desc">Сопровождаем и дорабатываем продукт после релиза.</div>
+        </div>
+      </div>
+    </div>
+  </section>
+ 
+</main>
+ 
+<footer id="contact">
+  <div class="wrap">
+    <div class="footer-top">
+      <div class="footer-brand">
+        <div class="logo">future_dev<span>()</span></div>
+        <p>Разработка веб-сайтов и программного обеспечения для бизнеса.</p>
+      </div>
+      <div class="footer-contact">
+        <div class="footer-col">
+          <h4>Контакты</h4>
+          <a href="mailto:hello@futuredev.tj">yurs6300@gmail.com</a>
+          <a href="https://t.me/FutureDev_programm" target="_blank" rel="noopener">Telegram: @Satoorov</a>
+        </div>
+        <div class="footer-col">
+          <h4>Расположение</h4>
+          <p>Душанбе, Таджикистан</p>
+        </div>
+        <div class="footer-col">
+          <h4>Руководитель</h4>
+          <p>Юсуф Сатторов</p>
+        </div>
+      </div>
+    </div>
+    <div class="footer-bottom">
+      <span>© 2026 Future Dev. Все права защищены.</span>
+      <span>Сайт сделан самой командой Future Dev.</span>
+    </div>
+  </div>
+</footer>
+ 
+<script>
+  // mobile menu toggle
+  const burger = document.getElementById('burger');
+  const mobileMenu = document.getElementById('mobileMenu');
+  burger.addEventListener('click', () => {
+    burger.classList.toggle('open');
+    mobileMenu.classList.toggle('open');
+  });
+  mobileMenu.querySelectorAll('a').forEach(a => a.addEventListener('click', () => {
+    burger.classList.remove('open');
+    mobileMenu.classList.remove('open');
+  }));
+ 
+  // terminal typing effect
+  const lines = [
+    { html: '<span class="prompt">&gt;</span> whoami', pause: 250 },
+    { html: 'Future Dev — команда разработки', pause: 350 },
+    { html: '', pause: 100 },
+    { html: '<span class="prompt">&gt;</span> ls <span class="path">services/</span>', pause: 250 },
+    { html: 'web-development/', pause: 80 },
+    { html: 'software-development/', pause: 80 },
+    { html: 'support/', pause: 350 },
+    { html: '', pause: 100 },
+    { html: '<span class="prompt">&gt;</span> cat <span class="path">team/lead.txt</span>', pause: 250 },
+    { html: 'Юсуф Сатторов — главный директор', pause: 450 },
+    { html: '', pause: 100 },
+    { html: '<span class="prompt">&gt;</span> ./build --since=2021', pause: 300 },
+    { html: '<span class="str">done in 5 years. shipping since day one.</span>', pause: 0 }
+  ];
+ 
+  const termBody = document.getElementById('termBody');
+  const reduceMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+ 
+  function renderStatic(){
+    termBody.innerHTML = lines.map(l => `<div>${l.html || '&nbsp;'}</div>`).join('');
+  }
+ 
+  async function typeLines(){
+    for (const line of lines){
+      const div = document.createElement('div');
+      termBody.appendChild(div);
+      const text = line.html;
+      if (!text){ div.innerHTML = '&nbsp;'; await wait(150); continue; }
+      // type plain text char-by-char, but insert spans intact (simplify: type as html in chunks)
+      await typeHtml(div, text);
+      await wait(line.pause);
+    }
+    const cursor = document.createElement('span');
+    cursor.className = 'cursor';
+    termBody.appendChild(cursor);
+  }
+ 
+  function typeHtml(el, html){
+    return new Promise(resolve => {
+      // extract plain text length for timing, but inject html progressively by tags
+      let i = 0;
+      const interval = setInterval(() => {
+        i++;
+        el.innerHTML = html.length > 0 ? html.slice(0, i) : '';
+        if (i >= html.length){
+          clearInterval(interval);
+          el.innerHTML = html;
+          resolve();
+        }
+      }, 14);
+    });
+  }
+ 
+  function wait(ms){ return new Promise(r => setTimeout(r, ms)); }
+ 
+  if (reduceMotion){
+    renderStatic();
+  } else {
+    typeLines();
+  }
+</script>
+ 
+</body>
+</html>
